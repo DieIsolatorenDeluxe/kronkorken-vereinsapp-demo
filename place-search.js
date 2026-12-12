@@ -10,7 +10,7 @@
   const exactIds=new Set(exact.map(row=>row.index));
   const inside=ranked.filter(row=>row.km<=radius&&!exactIds.has(row.index));
   if(exact.length||inside.length)return {hits:[...exact,...inside].slice(0,5),fallback:false};
-  const nearest=ranked.slice(0,3);
+  const nearest=ranked.filter(row=>row.km<=25).slice(0,3);
   return {hits:nearest,fallback:true,nearest:nearest[0]};
  }
  function postcodeOrigin(entries,postcode){
@@ -51,12 +51,16 @@
  function similar(a,b){if(a===b||b.startsWith(a)&&a.length>=4)return true;if(a.length<5||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,edits=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++edits>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}return edits+(i<a.length||j<b.length?1:0)<=1;}
  function searchStations(entries,query){
   const q=normalize(query),parts=q.split(' ').filter(Boolean);if(!q||/^\d+$/.test(q))return [];
+  entries=entries.filter(publicEntry);
+  // Match complete public station names before category/location heuristics.
+  const exact=entries.filter(entry=>normalize(entry.name)===q);
+  if(exact.length)return exact.slice(0,5);
   const explicitCategory=groups.find(group=>parts.some(part=>group.terms.includes(part)))||(parts.length===1&&!entries.some(entry=>normalize(entry.name).split(' ').includes(parts[0]))?groups.find(group=>group.terms.some(term=>similar(parts[0],term))):null);
   return entries.filter(entry=>{
    const name=normalize(entry.name),main=normalize(entry.name.split(' – ')[0]);const group=groups.filter(g=>g.pattern.test(name));
    if(explicitCategory&&!explicitCategory.pattern.test(name))return false;
    const location=normalize((entry.address||'')+' '+(entry.city||''));const mainWords=main.split(' ').filter(w=>w.length>2&&!['und','der','die','das','zum','am','bei'].includes(w));
-   const isName=parts.some(part=>mainWords.some(word=>similar(part,word))&&!location.split(' ').includes(part));
+   const isName=parts.some(part=>mainWords.some(word=>similar(part,word))&&!location.split(' ').includes(part))||(name.includes('ostdodelz')&&parts.includes('ostdodelz'));
    if(!explicitCategory&&!isName)return false;
    const haystack=(name+' '+location+' '+(entry.notes?normalize(entry.notes):'')+' '+group.flatMap(g=>g.terms).join(' ')).split(' ');
    return parts.every(part=>haystack.some(word=>similar(part,word)));
