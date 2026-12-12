@@ -2,8 +2,8 @@
 <html lang="de">
 <meta charset="utf-8">
 <meta name="kronkorken-app-id" content="kronkorken-vereinsapp-demo">
-<meta name="kronkorken-build" content="48">
-<meta name="kronkorken-version" content="2026.12.12.48">
+<meta name="kronkorken-build" content="49">
+<meta name="kronkorken-version" content="2026.12.12.49">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
@@ -301,7 +301,7 @@ async function renderSearch(){
  const postcodeHits=window.VereinsPlaceSearch.postcodeMatches(stationEntries,query);
  if(postcodeHits.length){showPostcodeResults(query,postcodeHits);return;}
  const matching=window.VereinsPlaceSearch.searchStations(stationEntries,query);
- if(matching.length){showStationResults(matching[0].point,query,matching);const suggestion=byId('station-suggestion');suggestion.hidden=false;if(matching.length===1&&window.VereinsPlaceSearch.normalize(query)!==window.VereinsPlaceSearch.normalize(matching[0].name)){const question=document.createElement('p');question.textContent='Suchst du „'+matching[0].name+'“?';const yes=document.createElement('button');yes.type='button';yes.textContent='Ja, anzeigen';yes.onclick=()=>{const detail=byId('results').querySelector('details');if(detail){detail.open=true;detail.querySelector('summary').focus();}};suggestion.append(question,yes);}else{suggestion.textContent='Suchst du eine dieser Sammelstellen? Öffne einen Treffer für Ansprechpartner und Abgabehinweise.';}return;}
+ if(matching.length){showStationResults(matching[0].point,query,matching);const suggestion=byId('station-suggestion');suggestion.hidden=false;if(matching.length===1&&window.VereinsPlaceSearch.normalize(query)!==window.VereinsPlaceSearch.normalize(matching[0].name)){const question=document.createElement('p');question.textContent='Suchst du „'+matching[0].name+'“?';const yes=document.createElement('button');yes.type='button';yes.textContent='Ja, anzeigen';yes.onclick=()=>{const detail=byId('results').querySelector('details');if(detail){detail.open=true;detail.querySelector('summary').focus({preventScroll:true});}};suggestion.append(question,yes);}else{suggestion.textContent='Suchst du eine dieser Sammelstellen? Öffne einen Treffer für Ansprechpartner und Abgabehinweise.';}return;}
  const button=byId('nearby').querySelector('button');button.disabled=true;byId('search-status').textContent='Ort wird gesucht …';
  searchController=new AbortController();const controller=searchController;const timer=setTimeout(()=>controller.abort(),15000);
  try{const config=await placeConfig;const found=await window.VereinsPlaceSearch.lookup(query,config,controller.signal);if(sequence!==searchSequence)return;const list=window.VereinsPlaceSearch.postcodeCandidates(found,query);
@@ -411,7 +411,7 @@ function showStationResults(origin,label,directEntries=null){
   if (entry.routeAvailable!==false&&entry.address) {detail.append(route);const apple=document.createElement("a");apple.textContent="In Apple Karten ansehen";apple.href="https://maps.apple.com/?daddr="+encodeURIComponent(entry.point.join(","));apple.target="_blank";apple.rel="noopener noreferrer";detail.append(document.createElement("br"),apple);}
   item.append(detail);
   byId('results').append(item);
-  mapRows.push({entry,km,visual,open:()=>{closeMapFull();detail.open=true;title.focus();}});
+  mapRows.push({entry,km,visual,open:()=>{closeMapFull();detail.open=true;title.focus({preventScroll:true});}});
  }
  stationMapData={origin,label,radius,direct:!!directEntries,rows:mapRows};if(hits.length&&byId('result-map').open)renderStationMap();
 }
@@ -459,6 +459,6 @@ window.addEventListener('hashchange', showView);
 showView();
 </script>
 <script type="module" src="enhancements.mjs?v=20261124-37"></script>
-<script type="module" src="app-shell.mjs?v=20261124-26"></script>
+<script type="module" src="app-shell.mjs?v=20261212-49"></script>
 <script type="module" src="app-updates.mjs?v=20261212-41"></script>
 </html>
