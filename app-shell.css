@@ -39,3 +39,22 @@ html{scrollbar-gutter:stable both-edges}
 /* Only show an update notice at the top when a newer release is available. */
 #app-home>.app-update-banner{position:static;inset:auto;max-width:none;margin:0 0 14px;padding:12px;box-shadow:none}
 #app-home>.app-update-banner[hidden]{display:none!important}
+
+/* V50: consistent closed frame and clearly separated information blocks. */
+body[data-station-open] #abgabe{border:2px solid #819454!important;border-top-width:4px!important;border-radius:16px!important;background:#fffdf8;box-shadow:0 4px 14px #253c1710!important}
+body[data-station-open] #abgabe #results{padding-left:0;list-style:none}
+body[data-station-open] #abgabe #results>li.app-station-selected{margin-bottom:0}
+#map-frame .map-station-card{border:2px solid #819454;border-top-width:4px;border-radius:14px;box-shadow:0 3px 12px #253c1710}
+#abgabe .station-info-block{margin:10px 0;padding:0 0 10px;border-bottom:2px solid #b8c5a5}
+#abgabe .station-info-block>strong{display:block;background:#e8eddc;color:#344621;border-radius:6px;padding:7px 9px;margin:0 0 5px;line-height:1.35;font-size:.95em}
+#abgabe .station-info-block>p{margin:5px 2px 0!important;line-height:1.45}
+#abgabe .station-info-block a.station-contact-link{min-height:44px}
+#abgabe .station-info-block:last-child{border-bottom:0}
+#view-return{background:#f5f6ef}
+@media(max-width:600px){
+ body[data-station-open] #abgabe{padding:14px!important}
+ body[data-station-open] #abgabe>h2{margin-bottom:5px}
+ #abgabe .station-info-block{margin:8px 0;padding-bottom:8px}
+ #abgabe .station-info-block>strong{padding:6px 8px}
+ #map-frame .map-station-card{padding:10px}
+}
