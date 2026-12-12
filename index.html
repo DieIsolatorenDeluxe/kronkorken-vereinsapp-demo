@@ -2,8 +2,8 @@
 <html lang="de">
 <meta charset="utf-8">
 <meta name="kronkorken-app-id" content="kronkorken-vereinsapp-demo">
-<meta name="kronkorken-build" content="41">
-<meta name="kronkorken-version" content="2026.12.12.41">
+<meta name="kronkorken-build" content="42">
+<meta name="kronkorken-version" content="2026.12.12.42">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
@@ -110,7 +110,7 @@ footer a[href^="mailto:"] .action-icon { color:#3864a0; }
 footer a[href*="kronkorken-kinderhospiz.de/"] .action-icon { color:#458032; }
 .sponsor-link .action-icon { color:#70451c; }
 .actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); } .actions .entry { display:grid; align-content:center; min-height:76px; } .entry small { font-weight:400; }
-#pins{position:relative;height:270px;background:repeating-linear-gradient(0deg,#edf5e6 0 29px,#ccd9c6 29px 30px);border-radius:12px} #pins button{position:absolute;transform:translate(-50%,-50%);min-width:44px;justify-content:center}
+#pins{height:clamp(320px,52vh,520px);border-radius:12px;background:#edf3e6;z-index:0;isolation:isolate}#map-frame{position:relative;min-width:0}#map-frame.map-expanded{position:fixed;inset:0;z-index:1000;background:#fffdf9;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column}#map-frame.map-expanded #pins{height:auto;flex:1;min-height:0}#map-frame .map-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}#map-frame .map-tools button{margin:0;min-height:44px;font-size:.85rem;padding:8px 12px}#pins .leaflet-marker-icon{background:transparent;border:0}#pins .station-map-symbol{display:flex;align-items:center;justify-content:center;border:2px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:35px;height:35px;box-shadow:0 2px 6px #0005}#pins .station-map-symbol>span{transform:rotate(45deg);font-size:17px;font-weight:800}#pins .station-map-symbol.station-approximate{outline:2px dashed #333;outline-offset:1px}#pins .leaflet-popup-content{font-size:.87rem;line-height:1.45;margin:13px 20px;overflow-wrap:anywhere}#pins .leaflet-popup-content button{min-height:44px;margin:8px 0 0;padding:7px 10px;font-size:.84rem}#pins .leaflet-popup-content p{margin:6px 0}#pins .leaflet-control-attribution{font-size:10px;line-height:1.4;background:#fffE;color:#222}#pins .leaflet-control-attribution a{color:#174c69}#pins .leaflet-control-zoom a{color:#222;background:#fff}#pins img.leaflet-tile{max-width:none!important}#map-load-status{font-size:.82rem;margin:6px 0;color:#516047}#map-load-status:empty{display:none}#map-privacy{font-size:.75rem;line-height:1.5;color:#59634d}#map-frame [hidden]{display:none!important}
 
 :root { --club-olive:#7b934e; --club-dark:#344621; --club-orange:#f2843e; --club-ink:#25291e; }
 body { background:#f4f5ed; color:var(--club-ink); }
@@ -185,7 +185,7 @@ main { max-width:1120px; }
 <section id="app-home" class="app-home"><div class="home-brand"><img src="vereinsbild-1.webp" alt="Kronkorken fürs Kinderhospiz e. V." width="96" height="96"><p class="eyebrow">Gemeinsam helfen</p><h2>Kleine Deckel.<br>Große Hilfe.</h2><p>Finde deine Abgabemöglichkeit.<br>Mach aus gesammelten Deckeln Hilfe.</p></div><a class="home-find" href="#abgabe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span><strong>Sammelstelle finden</strong><small>Ort oder PLZ eingeben und los</small></span><span aria-hidden="true">→</span></a><div class="home-shortcuts"><a href="#mitmachen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><strong>Mitmachen</strong><small>Sammeln &amp; Sammelstelle werden</small></a><a href="#herzensprojekte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><strong>Für wen wir sammeln</strong><small>Die Kinder und ihre Familien</small></a></div><a class="home-rules" href="#sammeln"><span>Was darf in die Sammlung?</span><span aria-hidden="true">→</span></a><p class="home-test">Vereins-App · Testversion</p></section>
 <section id="abgabe"><h2>Sammelstelle finden</h2><p class="search-intro">Finde eine Abgabemöglichkeit in deiner Nähe.</p>
 <form id="nearby"><label for="address">PLZ, Ort oder Sammelstelle</label><div class="search-row"><input id="address" type="search" required placeholder="z. B. 16321 oder Berlin-Grünau"><button type="submit">Suchen</button></div><details class="search-settings"><summary>Suche anpassen &amp; Hilfe</summary><label for="radius">Umkreis <select id="radius"><option>5</option><option selected>10</option><option>15</option><option>25</option></select> km</label><p>Auch Sammelstellennamen und Begriffe wie „Gartenbau“ oder „Autohaus“ funktionieren. Öffne einen Treffer für Adresse, Kontakt und Abgabehinweise.</p><p id="search-privacy-info" class="place-search-note">Unbekannte Orte werden erst beim Suchen an Photon/komoot übermittelt. Ortsdaten: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a>.</p></details><p class="search-privacy">Ortssuche über Photon/komoot · <button type="button" class="search-privacy-toggle" onclick="this.closest('form').querySelector('details').open=true;this.closest('form').querySelector('details summary').focus()">Hinweise</button></p></form>
-<p id="search-status" role="status" aria-live="polite"></p><div id="place-options" class="place-options" hidden></div><div id="station-suggestion" class="station-suggestion" hidden></div><ol id="results"></ol><details id="result-map" hidden><summary>Treffer auf der Karte ansehen</summary><p><span class="station-legend station-public">✓ Öffentlich</span> <span class="station-legend station-main">★ Hauptsammelstelle</span> <span class="station-legend station-regional">R Regionalleitung</span> · ≈ Standort ungefähr · Schematische Karte · Norden oben</p><div id="pins"></div></details><div class="button-row search-return"><a class="map-link" href="#start">← Zur Übersicht</a><a href="#kontakt-region">Kontakt &amp; Hilfe</a></div></section>
+<p id="search-status" role="status" aria-live="polite"></p><div id="place-options" class="place-options" hidden></div><div id="station-suggestion" class="station-suggestion" hidden></div><ol id="results"></ol><details id="result-map" hidden><summary>Treffer auf der Karte ansehen</summary><p><span class="station-legend station-public">✓ Öffentlich</span> <span class="station-legend station-main">★ Hauptsammelstelle</span> <span class="station-legend station-regional">R Regionalleitung</span> · ≈ Standort ungefähr</p><p id="map-privacy">Beim Öffnen werden Kartenbibliothek und Kartenausschnitt von externen Diensten (unpkg, OpenStreetMap) geladen. Dabei werden IP-Adresse und angezeigter Kartenausschnitt übermittelt. <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Datenschutz OpenStreetMap</a>.</p><div id="map-frame"><div class="map-tools"><span id="map-caption">Suchergebnisse</span><button type="button" id="map-expand" aria-expanded="false">Vollbild</button></div><p id="map-load-status" role="status" aria-live="polite"></p><button type="button" id="map-retry" hidden>Karte erneut laden</button><div id="pins" aria-label="Interaktive Karte der öffentlichen Sammelstellen"></div></div></details><div class="button-row search-return"><a class="map-link" href="#start">← Zur Übersicht</a><a href="#kontakt-region">Kontakt &amp; Hilfe</a></div></section>
 <nav class="actions" aria-label="Weitere Funktionen"><h2>Mehr entdecken</h2>
 <a class="map-link entry" href="#abholung"><strong>Abholung anfragen</strong><small>Meine Sammeltonne ist voll</small></a><a class="map-link entry" href="#downloads"><strong>Flyer &amp; Downloads</strong><small>Offizielle Materialien zum Ausdrucken</small></a><a class="map-link entry" href="#sammeln"><strong>Was sammeln wir?</strong><small>Erlaubte und ungeeignete Materialien</small></a><a class="map-link entry" href="#kontakt-region"><strong>Kontakt &amp; Ansprechpartner</strong><small>Verein und regionale Ansprechpartner</small></a><a class="map-link entry" href="#verein"><strong>Über uns</strong><small>Informationen zur Sammelaktion</small></a><a class="map-link entry" href="#sponsoren"><strong>Sponsoren &amp; Unterstützer</strong><small>Geld, Sachleistungen und Mithilfe anbieten</small></a>
 <a class="map-link entry" href="#installation"><strong>App installieren</strong><small>Mit Vereinslogo auf deinem Startbildschirm</small></a></nav>
@@ -250,7 +250,7 @@ let searchSequence=0,searchController;
 function cancelStationSearch(){searchSequence++;searchController?.abort();byId('nearby').querySelector('button').disabled=false;byId('place-options').replaceChildren();byId('place-options').hidden=true;byId('station-suggestion').hidden=true;byId('station-suggestion').replaceChildren();}
 async function renderSearch(){
  cancelStationSearch();const sequence=searchSequence;const query=byId('address').value.trim();
- byId('results').replaceChildren();byId('pins').replaceChildren();byId('result-map').hidden=true;
+ byId('results').replaceChildren();clearStationMap();byId('result-map').hidden=true;
  if(/^\d+$/.test(query)&&!/^\d{5}$/.test(query)){byId('search-status').textContent='Bitte eine vollständige fünfstellige Postleitzahl eingeben.';return;}
  if(query.length<2){byId('search-status').textContent='Bitte einen Ortsnamen, eine PLZ oder eine Sammelstelle eingeben.';return;}
  if(query.length>160){byId('search-status').textContent='Bitte nur Ort, Stadtteil, PLZ oder Sammelstellenname eingeben.';return;}
@@ -266,15 +266,57 @@ async function renderSearch(){
  }catch(error){if(sequence===searchSequence)byId('search-status').textContent='Die Ortssuche ist gerade nicht erreichbar. Bitte versuche es erneut. Eine bekannte Sammelstelle kannst du weiterhin direkt über ihren Namen finden.';}
  finally{clearTimeout(timer);if(sequence===searchSequence)button.disabled=false;}
 }
+
+let stationMapData=null,stationMap=null,leafletReady=null,mapRenderId=0;
+function closeMapFull(){const frame=byId('map-frame');frame.classList.remove('map-expanded');byId('map-expand').textContent='Vollbild';byId('map-expand').setAttribute('aria-expanded','false');if(stationMap)requestAnimationFrame(()=>stationMap?.invalidateSize());}
+function clearStationMap(){mapRenderId++;stationMapData=null;closeMapFull();if(stationMap){stationMap.remove();stationMap=null;}byId('pins').replaceChildren();byId('map-load-status').textContent='';byId('map-retry').hidden=true;}
+function loadLeaflet(){
+ if(leafletReady)return leafletReady;
+ function asset(tag,props){return new Promise((resolve,reject)=>{const el=document.createElement(tag);Object.assign(el,props);el.crossOrigin='anonymous';el.onload=()=>resolve(el);el.onerror=()=>{el.remove();reject(Error('Kartenbibliothek nicht erreichbar'));};document.head.append(el);});}
+ leafletReady=Promise.all([
+ asset('link',{rel:'stylesheet',href:'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',integrity:'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='}),
+ asset('script',{src:'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',integrity:'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='})
+ ]).then(()=>{if(!window.L)throw Error('Leaflet fehlt');return window.L;}).catch(error=>{leafletReady=null;throw error;});
+ return leafletReady;
+}
+async function renderStationMap(){
+ const data=stationMapData,details=byId('result-map');if(!data||!data.rows.length||!details.open||details.hidden)return;
+ const seq=++mapRenderId,status=byId('map-load-status');byId('map-retry').hidden=true;
+ byId('map-caption').textContent=data.direct?'Passende Sammelstellen':data.label+' · '+data.radius+' km';
+ status.textContent='Karte wird geladen …';
+ try{
+ const L=await loadLeaflet();if(seq!==mapRenderId||data!==stationMapData||!details.open||details.hidden)return;
+ if(stationMap)stationMap.remove();stationMap=L.map('pins',{scrollWheelZoom:false,maxZoom:19});const map=stationMap;
+ const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>',referrerPolicy:'strict-origin-when-cross-origin'});
+ tiles.on('tileerror',()=>{if(stationMap===map){status.textContent='Einige Kartenkacheln sind nicht erreichbar. Die Trefferliste bleibt verfügbar.';byId('map-retry').hidden=false;}});
+ tiles.on('load',()=>{if(stationMap===map&&!byId('map-retry').hidden)return;if(stationMap===map)status.textContent='';});
+ tiles.addTo(map);L.control.scale({imperial:false}).addTo(map);
+ const bounds=L.latLngBounds(data.rows.map(row=>row.entry.point));
+ if(!data.direct){const circle=L.circle(data.origin,{radius:data.radius*1000,color:'#0072B2',weight:2,fillOpacity:.07,interactive:false}).addTo(map);bounds.extend(circle.getBounds());L.circleMarker(data.origin,{radius:7,color:'#fff',weight:3,fillColor:'#0072B2',fillOpacity:1}).addTo(map).bindTooltip('Suchmittelpunkt');}
+ for(const row of data.rows){
+ const {entry,visual,km}=row;const icon=L.divIcon({className:'station-leaflet-icon',html:'<div class="station-map-symbol station-'+visual.css+(entry.locationApproximate?' station-approximate':'')+'"><span>'+visual.symbol+(entry.locationApproximate?'≈':'')+'</span></div>',iconSize:[35,35],iconAnchor:[17,32],popupAnchor:[0,-29]});
+ const popup=document.createElement('div'),name=document.createElement('strong');name.textContent=entry.name;popup.append(name);
+ const notice=document.createElement('p');notice.textContent=entry.notice+(data.direct?'':' · '+(entry.locationApproximate?'≈ ':'')+km.toFixed(1).replace('.',',')+' km');popup.append(notice);
+ const desc=document.createElement('p');desc.textContent=[entry.address,entry.hours].filter(Boolean).join(' · ');popup.append(desc);
+ const btn=document.createElement('button');btn.type='button';btn.textContent='Abgabe & Kontakt';btn.onclick=row.open;popup.append(btn);
+ L.marker(entry.point,{icon,title:entry.name,alt:entry.name,keyboard:true}).addTo(map).bindPopup(popup);
+ }
+ map.fitBounds(bounds,{padding:[22,22],maxZoom:data.direct?15:16});requestAnimationFrame(()=>{if(stationMap===map)map.invalidateSize();});
+ }catch(e){if(seq===mapRenderId){status.textContent='Die Karte konnte nicht geladen werden. Die Trefferliste funktioniert weiterhin.';byId('map-retry').hidden=false;}}
+}
+byId('result-map').addEventListener('toggle',()=>{if(byId('result-map').open&&!byId('result-map').hidden){if(stationMap){requestAnimationFrame(()=>stationMap?.invalidateSize());}else renderStationMap();}else{mapRenderId++;closeMapFull();if(stationMap){stationMap.remove();stationMap=null;}}});
+byId('map-retry').onclick=()=>renderStationMap();
+byId('map-expand').onclick=()=>{const frame=byId('map-frame');if(frame.classList.contains('map-expanded')){closeMapFull();return;}frame.classList.add('map-expanded');byId('map-expand').textContent='Vollbild schließen';byId('map-expand').setAttribute('aria-expanded','true');requestAnimationFrame(()=>stationMap?.invalidateSize());};
+window.addEventListener('hashchange',closeMapFull);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMapFull();});
+
 function showStationResults(origin,label,directEntries=null){
  const radius=Number(byId('radius').value);if(!allowedRadii.includes(radius))return;
  const selection=directEntries?{hits:directEntries.map(entry=>({index:stationEntries.indexOf(entry),km:0})),fallback:false}:window.VereinsPlaceSearch.select(stationEntries,origin,radius),hits=selection.hits;
- byId('results').replaceChildren();const pins=byId('pins');pins.replaceChildren();byId('result-map').hidden=!hits.length;
+ byId('results').replaceChildren();clearStationMap();byId('result-map').hidden=!hits.length;const mapRows=[];
  const km=value=>value.toFixed(1).replace('.',',');
  byId('search-status').textContent=selection.fallback?(selection.nearest?'Im Umkreis von '+radius+' km um '+label+' wurde keine öffentliche Abgabemöglichkeit gefunden. Die nächste mögliche Sammelstelle ist '+km(selection.nearest.km)+' km entfernt. Hier sind die nächsten Abgabemöglichkeiten außerhalb des Umkreises.':'Keine öffentliche Abgabemöglichkeit hinterlegt. Kontakt & Hilfe unterstützt dich gerne.'):(hits.length+' Sammelstellen im Umkreis von '+radius+' km um '+label+'. Bitte beachte die Abgabehinweise.');
  if(directEntries)byId('search-status').textContent=hits.length+' passende Sammelstellen für „'+label+'“. Für eine Umkreissuche bitte deinen Ort oder Stadtteil eingeben.';
  else byId('search-status').textContent+=' · Entfernungen als Luftlinie ab dem erkannten Ortsmittelpunkt. Ungefähre Standorte sind mit ≈ gekennzeichnet.';
- const cos=Math.cos(origin[0]*Math.PI/180);const extent=Math.max(.02,...hits.map(row=>Math.max(Math.abs(stations[row.index][0]-origin[0]),Math.abs((stations[row.index][1]-origin[1])*cos))));const mapScale=40/extent;
  for (const {index,km} of hits) {
   const item = document.createElement('li');
   const detail = document.createElement('details');
@@ -299,23 +341,15 @@ function showStationResults(origin,label,directEntries=null){
   route.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(stationEntries[index].address);
   route.target = "_blank";
   route.rel = "noopener noreferrer";
-  if (entry.routeAvailable!==false&&entry.address) detail.append(route);
+  if (entry.routeAvailable!==false&&entry.address) {detail.append(route);const apple=document.createElement("a");apple.textContent="In Apple Karten ansehen";apple.href="https://maps.apple.com/?daddr="+encodeURIComponent(entry.point.join(","));apple.target="_blank";apple.rel="noopener noreferrer";detail.append(document.createElement("br"),apple);}
   item.append(detail);
   byId('results').append(item);
-  const [lat,lon] = stations[index];
-  const pin = document.createElement('button');
-  pin.textContent = visual.symbol+' '+String(index+1)+(entry.locationApproximate?' ≈':'');
-  pin.classList.add('station-'+visual.css);
-  if(entry.locationApproximate)pin.classList.add('station-approximate');
-  pin.setAttribute('aria-label', title.textContent);
-  pin.style.left = (50 + (lon-origin[1])*cos*mapScale) + '%';
-  pin.style.top = (50 - (lat-origin[0])*mapScale) + '%';
-  pin.onclick = () => {detail.open=true;title.focus();};
-  pins.append(pin);
+  mapRows.push({entry,km,visual,open:()=>{closeMapFull();detail.open=true;title.focus();}});
  }
+ stationMapData={origin,label,radius,direct:!!directEntries,rows:mapRows};if(hits.length&&byId('result-map').open)renderStationMap();
 }
 byId('nearby').addEventListener('submit',event=>{event.preventDefault();renderSearch();});
-byId('address').addEventListener('input',()=>{cancelStationSearch();byId('results').replaceChildren();byId('pins').replaceChildren();byId('result-map').hidden=true;byId('search-status').textContent='Bitte Suchen wählen, um passende Sammelstellen zu finden.';});
+byId('address').addEventListener('input',()=>{cancelStationSearch();byId('results').replaceChildren();clearStationMap();byId('result-map').hidden=true;byId('search-status').textContent='Bitte Suchen wählen, um passende Sammelstellen zu finden.';});
 for (const button of document.querySelectorAll('[data-test-place]')) {
  button.addEventListener('click', () => {
   byId('address').value = button.dataset.testPlace;
