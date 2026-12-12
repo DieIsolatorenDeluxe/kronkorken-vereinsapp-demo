@@ -3,14 +3,20 @@
  const words=text=>[...new Set(normalize(text).split(' ').filter(Boolean))].sort().join(' ');
  function distance(a,b){const r=Math.PI/180;const x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(Math.min(1,x)));}
  function eligible(entry){return entry.status==='freigegeben'&&(entry.stationType==='oeffentlich'||entry.dropoffException===true);}
- function select(entries,origin,radius){
-  const ranked=entries.map((entry,index)=>({index,km:distance(origin,entry.point)})).filter(row=>Number.isFinite(row.km)).sort((a,b)=>a.km-b.km);
-  const inside=ranked.filter(row=>row.km<=radius);
-  // Internal places remain visible in ordinary results, but are never suggested as a fallback drop-off.
-  const nearbyDropoff=inside.some(row=>eligible(entries[row.index]));
-  if(nearbyDropoff){const hits=inside.slice(0,5);if(!hits.some(row=>eligible(entries[row.index]))){hits[hits.length-1]=inside.find(row=>eligible(entries[row.index]));hits.sort((a,b)=>a.km-b.km);}return {hits,fallback:false};}
-  const nearest=ranked.filter(row=>eligible(entries[row.index])).slice(0,3);
-  return {hits:[...nearest,...inside.filter(row=>!eligible(entries[row.index])).slice(0,2)],fallback:true,nearest:nearest[0]};
+ function publicEntry(entry){return eligible(entry)&&entry.visibility==='oeffentlich'&&entry.stationType==='oeffentlich';}
+ function select(entries,origin,radius,postcode=null){
+  const ranked=entries.map((entry,index)=>({index,km:distance(origin,entry.point)})).filter(row=>Number.isFinite(row.km)&&publicEntry(entries[row.index])).sort((a,b)=>a.km-b.km);
+  const exact=postcode?postcodeMatches(entries,postcode).map(entry=>ranked.find(row=>entries[row.index]===entry)).filter(Boolean):[];
+  const exactIds=new Set(exact.map(row=>row.index));
+  const inside=ranked.filter(row=>row.km<=radius&&!exactIds.has(row.index));
+  if(exact.length||inside.length)return {hits:[...exact,...inside].slice(0,5),fallback:false};
+  const nearest=ranked.slice(0,3);
+  return {hits:nearest,fallback:true,nearest:nearest[0]};
+ }
+ function postcodeOrigin(entries,postcode){
+  const exact=postcodeMatches(entries,postcode);
+  const anchor=exact.find(entry=>!entry.locationApproximate)||exact[0];
+  return anchor?{point:anchor.point,name:anchor.name,approximate:!!anchor.locationApproximate}:null;
  }
  function candidates(features){
   const result=[],seen=new Set();
@@ -62,5 +68,5 @@
   const url=new URL(config.endpoint);url.searchParams.set('q',query);url.searchParams.set('lang','de');url.searchParams.set('limit','6');url.searchParams.set('countrycode','DE');if(!/^\d{5}$/.test(query.trim()))for(const layer of ['city','district','locality'])url.searchParams.append('layer',layer);
   const response=await fetch(url,{signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!response.ok)throw Error('Ortssuche nicht erreichbar');const data=await response.json();const items=candidates(data.features);if(memory.size>60)memory.delete(memory.keys().next().value);memory.set(key,{until:Date.now()+3600000,items});return items;
  }
- const api={normalize,distance,eligible,select,candidates,exactCandidate,postcodeMatches,postcodeCandidates,stationMatch,searchStations,lookup};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VereinsPlaceSearch=api;
+ const api={normalize,distance,eligible,select,postcodeOrigin,candidates,exactCandidate,postcodeMatches,postcodeCandidates,stationMatch,searchStations,lookup};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VereinsPlaceSearch=api;
 })(typeof window!=='undefined'?window:globalThis);
