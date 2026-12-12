@@ -2,8 +2,8 @@
 <html lang="de">
 <meta charset="utf-8">
 <meta name="kronkorken-app-id" content="kronkorken-vereinsapp-demo">
-<meta name="kronkorken-build" content="42">
-<meta name="kronkorken-version" content="2026.12.12.42">
+<meta name="kronkorken-build" content="43">
+<meta name="kronkorken-version" content="2026.12.12.43">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
@@ -286,13 +286,16 @@ async function renderStationMap(){
  status.textContent='Karte wird geladen …';
  try{
  const L=await loadLeaflet();if(seq!==mapRenderId||data!==stationMapData||!details.open||details.hidden)return;
- if(stationMap)stationMap.remove();stationMap=L.map('pins',{scrollWheelZoom:false,maxZoom:19});const map=stationMap;
+ if(stationMap){stationMap.remove();stationMap=null;}stationMap=L.map('pins',{scrollWheelZoom:false,maxZoom:19});const map=stationMap;
+ // Establish map centre and zoom before any projected vector layer is queried.
+ const bounds=L.latLngBounds(data.rows.map(row=>row.entry.point));
+ if(!data.direct)bounds.extend(L.latLng(data.origin).toBounds(data.radius*2000));
+ map.fitBounds(bounds,{padding:[22,22],maxZoom:data.direct?15:16,animate:false});
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>',referrerPolicy:'strict-origin-when-cross-origin'});
  tiles.on('tileerror',()=>{if(stationMap===map){status.textContent='Einige Kartenkacheln sind nicht erreichbar. Die Trefferliste bleibt verfügbar.';byId('map-retry').hidden=false;}});
  tiles.on('load',()=>{if(stationMap===map&&!byId('map-retry').hidden)return;if(stationMap===map)status.textContent='';});
  tiles.addTo(map);L.control.scale({imperial:false}).addTo(map);
- const bounds=L.latLngBounds(data.rows.map(row=>row.entry.point));
- if(!data.direct){const circle=L.circle(data.origin,{radius:data.radius*1000,color:'#0072B2',weight:2,fillOpacity:.07,interactive:false}).addTo(map);bounds.extend(circle.getBounds());L.circleMarker(data.origin,{radius:7,color:'#fff',weight:3,fillColor:'#0072B2',fillOpacity:1}).addTo(map).bindTooltip('Suchmittelpunkt');}
+ if(!data.direct){L.circle(data.origin,{radius:data.radius*1000,color:'#0072B2',weight:2,fillOpacity:.07,interactive:false}).addTo(map);L.circleMarker(data.origin,{radius:7,color:'#fff',weight:3,fillColor:'#0072B2',fillOpacity:1}).addTo(map).bindTooltip('Suchmittelpunkt');}
  for(const row of data.rows){
  const {entry,visual,km}=row;const icon=L.divIcon({className:'station-leaflet-icon',html:'<div class="station-map-symbol station-'+visual.css+(entry.locationApproximate?' station-approximate':'')+'"><span>'+visual.symbol+(entry.locationApproximate?'≈':'')+'</span></div>',iconSize:[35,35],iconAnchor:[17,32],popupAnchor:[0,-29]});
  const popup=document.createElement('div'),name=document.createElement('strong');name.textContent=entry.name;popup.append(name);
@@ -301,8 +304,8 @@ async function renderStationMap(){
  const btn=document.createElement('button');btn.type='button';btn.textContent='Abgabe & Kontakt';btn.onclick=row.open;popup.append(btn);
  L.marker(entry.point,{icon,title:entry.name,alt:entry.name,keyboard:true}).addTo(map).bindPopup(popup);
  }
- map.fitBounds(bounds,{padding:[22,22],maxZoom:data.direct?15:16});requestAnimationFrame(()=>{if(stationMap===map)map.invalidateSize();});
- }catch(e){if(seq===mapRenderId){status.textContent='Die Karte konnte nicht geladen werden. Die Trefferliste funktioniert weiterhin.';byId('map-retry').hidden=false;}}
+ requestAnimationFrame(()=>{if(stationMap===map)map.invalidateSize();});
+ }catch(e){if(seq===mapRenderId){console.error('Karteninitialisierung:',e);if(stationMap){stationMap.remove();stationMap=null;}status.textContent='Die Karte konnte nicht geladen werden. Die Trefferliste funktioniert weiterhin.';byId('map-retry').hidden=false;}}
 }
 byId('result-map').addEventListener('toggle',()=>{if(byId('result-map').open&&!byId('result-map').hidden){if(stationMap){requestAnimationFrame(()=>stationMap?.invalidateSize());}else renderStationMap();}else{mapRenderId++;closeMapFull();if(stationMap){stationMap.remove();stationMap=null;}}});
 byId('map-retry').onclick=()=>renderStationMap();
