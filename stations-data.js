@@ -382,7 +382,7 @@ window.VereinsData = {
       "postcode": "17373",
       "city": "Ueckermünde",
       "hours": "Abgabe nach vorheriger Absprache. Keine festen Öffnungszeiten. Genauen Übergabeort erfragen.",
-      "contact": "Bitte über Kontakt & Hilfe die Abgabe vereinbaren.",
+      "contact": "Ansprechpartner: Melvin Fröhlich\n01514 6572572\nStellvertretung: Jana Fröhlich\n0170 8328680\nAbgabe ausschließlich nach telefonischer Absprache.",
       "registrationType": "sammelstelle",
       "institutionType": "Sonstige Einrichtung",
       "stationType": "oeffentlich",
