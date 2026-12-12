@@ -21,7 +21,17 @@
   }
   return result;
  }
- function exactCandidate(list,query){const target=words(query);const matches=list.filter(c=>[c.name,c.postcode,c.name+' '+c.city].some(s=>words(s)===target));return matches.length===1?matches[0]:list.length===1?list[0]:null;}
+ function exactCandidate(list,query){if(/^\d{5}$/.test(String(query||'').trim()))return null;const target=words(query);const matches=list.filter(c=>[c.name,c.postcode,c.name+' '+c.city].some(s=>words(s)===target));return matches.length===1?matches[0]:list.length===1?list[0]:null;}
+ function postcodeMatches(entries,query){
+  const postcode=String(query||'').trim();
+  if(!/^\d{5}$/.test(postcode))return [];
+  return entries.filter(entry=>eligible(entry)&&entry.visibility==='oeffentlich'&&String(entry.postcode||'').trim()===postcode).sort((a,b)=>(a.stationCategory==='haupt'?0:a.stationCategory==='regional'?2:1)-(b.stationCategory==='haupt'?0:b.stationCategory==='regional'?2:1)||a.name.localeCompare(b.name,'de'));
+ }
+ function postcodeCandidates(list,query){
+  const postcode=String(query||'').trim();
+  if(!/^\d{5}$/.test(postcode))return list;
+  return list.filter(place=>String(place.postcode||'').trim()===postcode||String(place.name||'').trim()===postcode);
+ }
  function stationMatch(entries,query){const q=normalize(query);if(q.length<3||/^\d+$/.test(q))return null;const result=entries.filter(entry=>{const whole=normalize(entry.name),main=normalize(entry.name.split(' – ')[0]);return whole===q||main===q||main.includes(q);});return result.length===1?result[0]:null;}
  const groups=[
   {terms:['kita','kindertagesstatte','kindertagespflege','kindergarten','schule','schulen','hort'],pattern:/kindertages|kindergarten|\bschule\b|\bhort\b/},
@@ -52,5 +62,5 @@
   const url=new URL(config.endpoint);url.searchParams.set('q',query);url.searchParams.set('lang','de');url.searchParams.set('limit','6');url.searchParams.set('countrycode','DE');if(!/^\d{5}$/.test(query.trim()))for(const layer of ['city','district','locality'])url.searchParams.append('layer',layer);
   const response=await fetch(url,{signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!response.ok)throw Error('Ortssuche nicht erreichbar');const data=await response.json();const items=candidates(data.features);if(memory.size>60)memory.delete(memory.keys().next().value);memory.set(key,{until:Date.now()+3600000,items});return items;
  }
- const api={normalize,distance,eligible,select,candidates,exactCandidate,stationMatch,searchStations,lookup};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VereinsPlaceSearch=api;
+ const api={normalize,distance,eligible,select,candidates,exactCandidate,postcodeMatches,postcodeCandidates,stationMatch,searchStations,lookup};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VereinsPlaceSearch=api;
 })(typeof window!=='undefined'?window:globalThis);
