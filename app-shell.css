@@ -35,3 +35,7 @@ html{scrollbar-gutter:stable both-edges}
 #app-home>.app-version-panel{padding:10px 12px;margin:0 0 16px;border:1px solid #dbe3cf;border-radius:12px;background:#fffdf9}
 .app-version-heading{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}.app-version-heading h3,.app-version-heading p{margin:0 0 6px}.app-version-heading h3{font-size:.88rem}.app-version-heading p{font-size:.75rem}.app-version-actions{display:flex;gap:8px;flex-wrap:wrap}.app-version-actions button{margin:0;min-height:44px;flex:1 1 130px;padding:8px 10px}.app-version-actions #reload-current-app{background:#e8efdf;color:#38562e}.app-version-panel #app-update-status{margin:6px 0 0}.app-version-panel #app-update-status:empty{display:none}
 .app-version-panel .app-update-banner{position:static;inset:auto;max-width:none;margin:0 0 10px;padding:12px;box-shadow:none}.app-update-banner[hidden]{display:none!important}
+
+/* Only show an update notice at the top when a newer release is available. */
+#app-home>.app-update-banner{position:static;inset:auto;max-width:none;margin:0 0 14px;padding:12px;box-shadow:none}
+#app-home>.app-update-banner[hidden]{display:none!important}
