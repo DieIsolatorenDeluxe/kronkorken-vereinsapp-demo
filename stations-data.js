@@ -20,7 +20,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16244"
+      "postcode": "16244",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartner",
+          "name": "Frank Hylla",
+          "lines": [
+            "+49 172 3063034"
+          ]
+        }
+      ],
+      "abgabehinweis": "Abgabe ausschließlich nach telefonischer Anmeldung. Bootsverleih „Am Breten“: saisonabhängige Anwesenheit, keine festen Abgabezeiten."
     },
     {
       "name": "Autohaus Krüll – Rostock",
@@ -42,7 +52,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "18146"
+      "postcode": "18146",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartner vor Ort",
+          "name": "Maria Lüdke",
+          "lines": [
+            "0163 6808713"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen bitte vorher telefonisch absprechen."
     },
     {
       "name": "Gartenbau Schönow GbR – Bernau/Schmetzdorf",
@@ -64,7 +84,17 @@ window.VereinsData = {
       "stationCategory": "haupt",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16321"
+      "postcode": "16321",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartner vor Ort",
+          "name": "Thilo Malz",
+          "lines": [
+            "03338 6197354"
+          ]
+        }
+      ],
+      "abgabehinweis": "Direkte Abgabe in den Sammelcontainer während der Öffnungszeiten. Zufahrt mit dem Fahrzeug möglich. Für reguläre Abgaben keine Anmeldung nötig. Größere Mengen bitte vorher absprechen."
     },
     {
       "name": "Getränke Hoffmann – Velten",
@@ -86,7 +116,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16727"
+      "postcode": "16727",
+      "contactBlocks": [
+        {
+          "role": "Sammelstellenbetreuung",
+          "name": "René Schlonsinger",
+          "lines": [
+            "+49 173 2339855"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen bitte vorher telefonisch absprechen."
     },
     {
       "name": "HEM Tankstelle – Velten",
@@ -108,7 +148,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16727"
+      "postcode": "16727",
+      "contactBlocks": [
+        {
+          "role": "Sammelstellenbetreuung",
+          "name": "René Schlonsinger",
+          "lines": [
+            "+49 173 2339855"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen bitte vorher telefonisch absprechen."
     },
     {
       "name": "Knoll Autoteile – Niederlassung Bernau",
@@ -130,7 +180,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16321"
+      "postcode": "16321",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartner vor Ort",
+          "name": "Lars Röschel",
+          "lines": [
+            "03338 7505011"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen bitte vorher telefonisch absprechen."
     },
     {
       "name": "Landwarenhaus Wölsickendorf",
@@ -152,7 +212,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16259"
+      "postcode": "16259",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartnerin vor Ort",
+          "name": "Doreen",
+          "lines": [
+            "0170 5247255"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen bitte vorher telefonisch absprechen."
     },
     {
       "name": "MAW Bernau GmbH",
@@ -174,7 +244,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16321"
+      "postcode": "16321",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartner vor Ort",
+          "name": "Tobias Klein",
+          "lines": [
+            "03338 703940"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen bitte vorher telefonisch absprechen."
     },
     {
       "name": "Mini-Markt Sydower – Grüntal",
@@ -196,7 +276,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16230"
+      "postcode": "16230",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartner vor Ort",
+          "name": "Stefan Seemke",
+          "lines": [
+            "03337 463239"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen bitte vorher telefonisch absprechen."
     },
     {
       "name": "René Schlonsinger – Velten",
@@ -218,7 +308,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16727"
+      "postcode": "16727",
+      "contactBlocks": [
+        {
+          "role": "Regionalverantwortlicher OHV",
+          "name": "René Schlonsinger",
+          "lines": [
+            "+49 173 2339855"
+          ]
+        }
+      ],
+      "abgabehinweis": "Öffentlich zugängliche Sammeltonne am Zaun. Größere Mengen bitte vorher absprechen."
     },
     {
       "name": "SV Zehdenick 1920 – Zehdenick",
@@ -240,7 +340,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16792"
+      "postcode": "16792",
+      "contactBlocks": [
+        {
+          "role": "Sammelstellenbetreuung",
+          "name": "Fleischerei Kieslich – Anne Maria Pinnow",
+          "lines": [
+            "+49 171 6288144"
+          ]
+        }
+      ],
+      "abgabehinweis": "Sammeltonne am Sportplatz. Zugang und größere Mengen bitte vorher absprechen."
     },
     {
       "name": "Torgelow – „Ostdödelz“",
@@ -262,7 +372,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "17358"
+      "postcode": "17358",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartner",
+          "name": "Maddin Ostdödelz",
+          "lines": [
+            "+49 173 1935438"
+          ]
+        }
+      ],
+      "abgabehinweis": "Abgabe nach Absprache. Größere Mengen bitte vorher absprechen."
     },
     {
       "name": "Zenker’s Strand Grill – Graal-Müritz",
@@ -284,7 +404,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "18181"
+      "postcode": "18181",
+      "contactBlocks": [
+        {
+          "role": "Sammelstellenbetreuung",
+          "name": "René Schlonsinger",
+          "lines": [
+            "Telefon: +49 173 2339855"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen vorher telefonisch absprechen."
     },
     {
       "name": "Zum Zicken-Schulze – Bernau",
@@ -306,7 +436,24 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16321"
+      "postcode": "16321",
+      "contactBlocks": [
+        {
+          "role": "Sammelstellenbetreuung",
+          "name": "Jan & Steffi Sonneborn",
+          "lines": [
+            "0174 9837499"
+          ]
+        },
+        {
+          "role": "Telefon vor Ort (Restaurant)",
+          "name": "",
+          "lines": [
+            "03338 704580"
+          ]
+        }
+      ],
+      "abgabehinweis": "Größere Mengen bitte vorher absprechen."
     },
     {
       "name": "Kutterfisch – Sassnitz (Rügen)",
@@ -328,7 +475,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": false,
       "locationApproximate": true,
-      "postcode": "18546"
+      "postcode": "18546",
+      "contactBlocks": [
+        {
+          "role": "Sammelstellenbetreuung",
+          "name": "René Schlonsinger",
+          "lines": [
+            "Telefon: +49 173 2339855"
+          ]
+        }
+      ],
+      "abgabehinweis": "Abgabe ausschließlich nach telefonischer Absprache. Genauen Übergabeort erfragen."
     },
     {
       "name": "Jan & Steffi Sonneborn",
@@ -350,7 +507,18 @@ window.VereinsData = {
       "stationCategory": "regional",
       "routeAvailable": false,
       "locationApproximate": true,
-      "postcode": "16230"
+      "postcode": "16230",
+      "contactBlocks": [
+        {
+          "role": "Regionalleitung",
+          "name": "Jan & Steffi Sonneborn",
+          "lines": [
+            "Telefon: 0174 9837499",
+            "E-Mail: js.sonneborn@gmail.com"
+          ]
+        }
+      ],
+      "abgabehinweis": "Abgabe ausschließlich nach telefonischer Absprache. Genauen Übergabeort erfragen."
     },
     {
       "id": "umap-LTu3V",
@@ -369,7 +537,17 @@ window.VereinsData = {
       "stationCategory": "oeffentlich",
       "routeAvailable": true,
       "locationApproximate": false,
-      "postcode": "16341"
+      "postcode": "16341",
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartnerin",
+          "name": "Sabine",
+          "lines": [
+            "+49 176 32798551"
+          ]
+        }
+      ],
+      "abgabehinweis": "Abgabe am Zaun oder nach telefonischer Anmeldung. Bitte nicht unangemeldet in die Kindertagespflege gehen."
     },
     {
       "id": "kfr-ueckermuende-2026",
@@ -391,7 +569,24 @@ window.VereinsData = {
       "status": "freigegeben",
       "notice": "Öffentliche Sammelstelle · Standort ungefähr",
       "routeAvailable": false,
-      "locationApproximate": true
+      "locationApproximate": true,
+      "contactBlocks": [
+        {
+          "role": "Ansprechpartner",
+          "name": "Melvin Fröhlich",
+          "lines": [
+            "01514 6572572"
+          ]
+        },
+        {
+          "role": "Stellvertretung",
+          "name": "Jana Fröhlich",
+          "lines": [
+            "0170 8328680"
+          ]
+        }
+      ],
+      "abgabehinweis": "Abgabe ausschließlich nach telefonischer Absprache."
     }
   ]
 };
