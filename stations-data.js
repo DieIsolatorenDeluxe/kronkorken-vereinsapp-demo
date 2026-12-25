@@ -65,7 +65,7 @@ window.VereinsData = {
       "abgabehinweis": "Größere Mengen bitte vorher telefonisch absprechen."
     },
     {
-      "name": "Gartenbau Schönow GbR – Bernau/Schmetzdorf",
+      "name": "Schmetzdorfer Garten- & Landschaftsbau – Bernau/Schmetzdorf",
       "point": [
         52.693461,
         13.54831
